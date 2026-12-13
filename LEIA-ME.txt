@@ -1,0 +1,4 @@
+STOP ONLINE V1
+Requer Python 3. Abra o terminal nesta pasta e execute: python server.py
+No computador servidor abra http://localhost:8000. Outros jogadores na mesma rede acessam http://IP-DO-SERVIDOR:8000 (libere a porta no firewall se necessário).
+Para jogar pela internet, hospede server.py e index.html em um servidor Python com HTTPS e proxy reverso; configure PORT conforme a hospedagem. Não exponha diretamente o servidor de desenvolvimento à internet. Salas e pontos ficam em memória e somem ao reiniciar. Não há contas, reconexão ou moderação automática. O anfitrião revisa respostas antes de pontuar. 10 pontos por resposta única válida, 5 por repetida válida, zero por vazia ou inválida. O relógio é compartilhado pelo servidor. 

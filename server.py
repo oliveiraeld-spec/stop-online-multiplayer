@@ -8,7 +8,9 @@ def state(r,p):
  return dict(phase=r['phase'],host=r['host']==p,players=[dict(id=k,name=v['name'],score=v['score']) for k,v in r['players'].items()],letter=r.get('letter',''),questions=r.get('questions',[]),remaining=max(0,int(r.get('end',0)-time.time()+.999)),answers=r['answers'].get(p,{}),review=r['answers'] if r['phase'] in ('review','done') else {},round=r['round'],pack=r.get('pack','classic'))
 class Handler(BaseHTTPRequestHandler):
  def do_GET(self):
-  if self.path!='/': self.send_error(404);return
+  if self.path not in ('/','/health'): self.send_error(404);return
+  if self.path=='/health':
+   self.send_response(200);self.end_headers();self.wfile.write(b'OK');return
   b=pathlib.Path(__file__).with_name('index.html').read_bytes();self.send_response(200);self.send_header('Content-Type','text/html; charset=utf-8');self.end_headers();self.wfile.write(b)
  def do_POST(self):
   try:
